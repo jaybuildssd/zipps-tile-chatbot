@@ -1,0 +1,17 @@
+# Netlify configuration for Paws & Relax
+
+[build]
+  # Static site — no build step. Everything in the repo root is published as-is.
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  # Bundle dependencies (the @anthropic-ai/sdk) with the function.
+  node_bundler = "esbuild"
+
+# Optional friendly alias: /api/chat -> the serverless function.
+# The frontend calls /.netlify/functions/chat directly, so this is just a bonus.
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200

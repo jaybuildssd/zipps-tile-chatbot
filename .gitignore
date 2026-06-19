@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment variables / secrets — NEVER commit these
+.env
+.env.*
+!.env.example
+
+# Netlify
+.netlify/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/

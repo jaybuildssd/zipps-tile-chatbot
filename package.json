@@ -1,0 +1,15 @@
+{
+  "name": "paws-and-relax-chatbot-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo AI chatbot for Paws & Relax Dog Grooming — static landing page plus a secure Netlify serverless function that calls the Anthropic (Claude) API.",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.69.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}
