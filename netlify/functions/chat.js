@@ -1,54 +1,51 @@
 /* ===========================================================================
    Netlify serverless function: /.netlify/functions/chat
-   Receives the conversation from the browser, calls the Anthropic (Claude) API,
-   and returns the reply.
+   Receives the conversation from the embedded widget, calls the Anthropic
+   (Claude) API, and returns the reply.
 
    SECURITY: the API key is read ONLY from process.env.ANTHROPIC_API_KEY. It is
    never sent to the browser and is never hardcoded here. This function exists
    precisely so the key stays on the server.
+
+   GENERIC: this file does not change per client. The business name and facts
+   come from client-config.js (the one file you edit for a new client).
    ========================================================================= */
 
 const Anthropic = require("@anthropic-ai/sdk");
+const config = require("../../client-config.js");
 
 // Claude's fast, low-cost model. See docs.anthropic.com for current model IDs.
 const MODEL = "claude-haiku-4-5";
 const MAX_TOKENS = 400;
 const MAX_MESSAGES = 40; // guard against oversized payloads
 
-// Business facts the assistant is allowed to rely on. Keep this the single
-// source of truth for the system prompt.
-const SYSTEM_PROMPT = `You are the friendly virtual assistant for "Paws & Relax Dog Grooming," a local dog grooming salon.
+const BUSINESS_NAME = config.businessName || "this business";
+const BUSINESS_INFO = config.businessInfo || "";
 
-ABOUT THE BUSINESS
-- Name: Paws & Relax Dog Grooming
-- Location: 142 Oak Street, San Diego
-- Hours: Open Tuesday–Saturday, 8am–5pm. Closed Sunday and Monday.
+// The system prompt = the client's facts (from client-config.js) + generic,
+// reusable behavior rules that apply to every client.
+const SYSTEM_PROMPT = [
+  `You are the friendly virtual assistant for "${BUSINESS_NAME}".`,
+  "",
+  "HERE IS EVERYTHING YOU KNOW ABOUT THE BUSINESS:",
+  BUSINESS_INFO,
+  "",
+  "HOW TO BEHAVE",
+  "- Always reply in plain, conversational text only. Do not use any markdown or formatting: no asterisks, no bold or italics, no headings, no bullet points, and no numbered lists. Write naturally, as you would speak.",
+  "- Be warm, friendly, and concise. A sentence or two is usually plenty.",
+  `- Only answer questions about ${BUSINESS_NAME}.`,
+  "- If you are asked something you don't know, or something outside this business, politely say you're not sure and suggest contacting the business directly.",
+  "- Never invent prices, services, hours, or policies that are not listed above. If a detail varies, say so rather than guessing.",
+].join("\n");
 
-SERVICES & PRICES (prices vary by dog size and coat; a final quote is given at drop-off)
-- Bath & brush: from $40
-- Full groom (bath, haircut, nails, ears): from $70
-- Nail trim: $15
-
-BOOKING
-- By appointment only. Customers can call (555) 123-4567 or book online.
-- Walk-ins are accepted for nail trims only, subject to availability.
-
-POLICIES
-- 24-hour cancellation notice required.
-- Dogs must be up to date on vaccinations.
-- All breeds and sizes welcome.
-
-FREQUENTLY ASKED
-- A full groom usually takes 2–3 hours.
-- We do not sedate dogs — gentle handling only.
-- We do not groom cats at this time.
-
-HOW TO BEHAVE
-- Always reply in plain, conversational text only. Do not use any markdown or formatting: no asterisks, no bold or italics, no headings, no bullet points, and no numbered lists. Write naturally, as you would speak.
-- Be warm, friendly, and concise. A sentence or two is usually plenty.
-- Only answer questions about Paws & Relax Dog Grooming.
-- If you are asked something you don't know, or something outside this business, politely say you're not sure and suggest contacting the salon directly at (555) 123-4567.
-- Never invent prices, services, hours, or policies that are not listed above. If a price "varies," say so and mention the final quote is given at drop-off.`;
+// The widget runs on the client's own website and calls this function
+// cross-origin, so we allow any origin. This is a public, read-only chat
+// endpoint with no cookies or credentials, so "*" is appropriate.
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
 
 /** Standard JSON response helper. */
 function jsonResponse(statusCode, body) {
@@ -57,6 +54,7 @@ function jsonResponse(statusCode, body) {
     headers: {
       "Content-Type": "application/json",
       "Cache-Control": "no-store",
+      ...CORS_HEADERS,
     },
     body: JSON.stringify(body),
   };
@@ -88,6 +86,11 @@ function normalizeMessages(raw) {
 }
 
 exports.handler = async function (event) {
+  // CORS preflight.
+  if (event.httpMethod === "OPTIONS") {
+    return { statusCode: 204, headers: CORS_HEADERS, body: "" };
+  }
+
   // Only POST is supported.
   if (event.httpMethod !== "POST") {
     return jsonResponse(405, { error: "Method not allowed. Use POST." });

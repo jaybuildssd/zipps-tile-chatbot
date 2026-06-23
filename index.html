@@ -170,55 +170,10 @@
       </div>
     </footer>
 
-    <!-- ===== Chat widget ===== -->
-    <button
-      id="chat-toggle"
-      class="chat-toggle"
-      aria-label="Open chat"
-      aria-expanded="false"
-      aria-controls="chat-panel"
-    >
-      <span class="chat-toggle-icon" aria-hidden="true">💬</span>
-    </button>
-
-    <section
-      id="chat-panel"
-      class="chat-panel"
-      role="dialog"
-      aria-label="Chat with Paws & Relax"
-      aria-modal="false"
-      hidden
-    >
-      <header class="chat-header">
-        <div class="chat-header-text">
-          <span class="chat-avatar" aria-hidden="true">🐾</span>
-          <div>
-            <p class="chat-title">Paws &amp; Relax</p>
-            <p class="chat-subtitle">Ask us anything</p>
-          </div>
-        </div>
-        <button id="chat-close" class="chat-close" aria-label="Close chat">×</button>
-      </header>
-
-      <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
-
-      <form id="chat-form" class="chat-form" autocomplete="off">
-        <input
-          id="chat-input"
-          class="chat-input"
-          type="text"
-          name="message"
-          placeholder="Type your message…"
-          aria-label="Type your message"
-          maxlength="500"
-          required
-        />
-        <button id="chat-send" class="chat-send" type="submit" aria-label="Send message">
-          ➤
-        </button>
-      </form>
-    </section>
-
-    <script src="script.js"></script>
+    <!-- ===== Embeddable chat widget =====
+         This is the exact same one-line embed a client pastes on their own
+         site. Here it loads the widget from this same deployment, so this page
+         doubles as a live demo of the embed. -->
+    <script src="/widget.js"></script>
   </body>
 </html>

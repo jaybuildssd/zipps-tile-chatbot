@@ -1,8 +1,8 @@
 {
-  "name": "paws-and-relax-chatbot-demo",
-  "version": "1.0.0",
+  "name": "embeddable-claude-chatbot",
+  "version": "2.0.0",
   "private": true,
-  "description": "Demo AI chatbot for Paws & Relax Dog Grooming — static landing page plus a secure Netlify serverless function that calls the Anthropic (Claude) API.",
+  "description": "A reusable, embeddable AI chat widget. Loads on any website from a single script tag, isolated with Shadow DOM, backed by a secure Netlify function that calls the Anthropic (Claude) API. Configure a new client by editing one file (client-config.js).",
   "scripts": {
     "dev": "netlify dev"
   },
