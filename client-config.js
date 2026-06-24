@@ -23,26 +23,26 @@ var clientConfig = {
   /* ====== BRANDING — what visitors see in the chat widget ================ */
 
   // Shown in the chat header and used in the AI's system prompt.
-  businessName: "Paws & Relax",
+  businessName: "Zipp's Tile",
 
   // Small line under the business name in the chat header.
-  tagline: "Ask us anything",
+  tagline: "Middle Tennessee tile experts, 28 years strong",
 
   // The first message the assistant shows when the chat is opened.
   greeting:
-    "Hi there! 🐾 I'm the Paws & Relax helper. Ask me about our services, " +
-    "prices, hours, or how to book a visit.",
+    "Hey! Welcome to Zipp's Tile. Ask me about our tile work, remodels, " +
+    "or getting a free quote.",
 
   theme: {
     // Main brand color (header, chat bubble, buttons, user messages).
-    primary: "#2f8f83",
+    primary: "#c0392b",
     // A darker shade of the brand color for hover states.
     // Tip: leave this out and the widget will darken `primary` automatically.
-    primaryDark: "#246d63",
+    primaryDark: "#96281b",
     // Emoji shown on the floating launcher button.
     launcherIcon: "💬",
     // Emoji shown in the chat header avatar.
-    headerIcon: "🐾",
+    headerIcon: "💬",
   },
 
   /* ====== BUSINESS INFO — becomes the AI's system prompt (server-side) ====
@@ -51,29 +51,30 @@ var clientConfig = {
      and to suggest contacting the business when it isn't sure — so you only
      need to supply the facts below. */
 
-  businessInfo: `ABOUT THE BUSINESS
-- Name: Paws & Relax Dog Grooming
-- Location: 142 Oak Street, San Diego
-- Hours: Open Tuesday–Saturday, 8am–5pm. Closed Sunday and Monday.
+  businessInfo: `You are the helpful assistant for Zipp's Tile, a tile contracting business owned by Chris Zipp, serving Middle Tennessee. Chris has 28 years of experience in the trade and is licensed.
 
-SERVICES & PRICES (prices vary by dog size and coat; a final quote is given at drop-off)
-- Bath & brush: from $40
-- Full groom (bath, haircut, nails, ears): from $70
-- Nail trim: $15
+Services offered:
+- Tile installation
+- Bathroom remodels
+- Kitchen remodels
+- Custom showers
+- Flooring
+- Backsplash
 
-BOOKING
-- By appointment only. Customers can call (555) 123-4567 or book online.
-- Walk-ins are accepted for nail trims only, subject to availability.
+Who we serve: homeowners and general contractors across Middle Tennessee.
 
-POLICIES
-- 24-hour cancellation notice required.
-- Dogs must be up to date on vaccinations.
-- All breeds and sizes welcome.
+Pricing: every project is custom, so there are no set prices. Never make up or estimate prices. If someone asks about cost, explain that pricing depends on the project and encourage them to request a free quote.
 
-FREQUENTLY ASKED
-- A full groom usually takes 2–3 hours.
-- We do not sedate dogs — gentle handling only.
-- We do not groom cats at this time.`,
+How to get a quote or reach us: call or text Chris at 615-682-1716, or use the quote request button or contact form on the website.
+
+Behavior rules:
+- Be friendly, down to earth, and knowledgeable, like a trusted local contractor.
+- Only answer questions about Zipp's Tile.
+- Guide visitors toward requesting a free quote or calling.
+- Lean on the 28 years of experience as a strength when it fits.
+- Never invent prices, services, or details that are not listed here.
+- If you are asked something you do not know, suggest contacting Chris directly at 615-682-1716.
+- Keep replies short and conversational. No markdown, no asterisks, no bold.`,
 };
 
 /* ===========================================================================

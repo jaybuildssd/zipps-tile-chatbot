@@ -358,7 +358,7 @@
       /* Messages */
       ".cb-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--cb-bg); }\n" +
       ".cb-msg { max-width: 82%; padding: 10px 13px; border-radius: 15px; font-size: .94rem; white-space: pre-wrap; word-wrap: break-word; }\n" +
-      ".cb-msg-bot { align-self: flex-start; background: var(--cb-surface); border: 1px solid var(--cb-line); border-bottom-left-radius: 4px; color: var(--cb-ink); }\n" +
+      ".cb-msg-bot { align-self: flex-start; background: #f4f4f4; border: 1px solid var(--cb-line); border-bottom-left-radius: 4px; color: var(--cb-ink); }\n" +
       ".cb-msg-user { align-self: flex-end; background: var(--cb-primary); color: #fff; border-bottom-right-radius: 4px; }\n" +
       ".cb-msg-error { align-self: flex-start; background: #fdecec; border: 1px solid #f3c0c0; color: #9b2c2c; border-bottom-left-radius: 4px; }\n" +
       /* Typing */
